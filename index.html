@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent 交互工作台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部标题与状态栏 -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <h1>Agent 交互工作台</h1>
+          <p class="subtitle">前端负责展示与输入 · 后端负责接入 Agent 与调用外部工具</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-badge" id="statusBadge">就绪 · 本地后端已连接</span>
+        <button class="ghost-btn" id="clearBtn" type="button">清空对话</button>
+      </div>
+    </header>
+
+    <!-- 对话消息展示区 -->
+    <main class="chat-container" id="chatContainer" aria-live="polite">
+      <section class="welcome-card" id="welcomeCard">
+        <h2>欢迎使用 Agent 网页模板</h2>
+        <p>
+          当前处于<strong>内置演示模式</strong>。你可以直接发送消息体验完整链路，
+          后续只需在代码注释标出的接入点替换成你的真实 Agent 和工具即可。
+        </p>
+        <div class="quick-prompts">
+          <button class="prompt-chip" type="button" data-prompt="现在几点了？">试试调用时间工具：现在几点了？</button>
+          <button class="prompt-chip" type="button" data-prompt="帮我查询一下今天的外部接口数据">试试调用外部服务：查询外部接口数据</button>
+          <button class="prompt-chip" type="button" data-prompt="你好，介绍一下这个网页的结构">普通对话：介绍一下网页结构</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部输入表单 -->
+    <footer class="composer-bar">
+      <form class="composer-form" id="chatForm">
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="输入指令发送给 Agent（Enter 发送，Shift + Enter 换行）..."
+          autocomplete="off"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" type="submit">发送</button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- 前端逻辑脚本（包含与后端 / Agent 接口通信的注释标记） -->
+  <script src="app.js"></script>
+</body>
+</html>
